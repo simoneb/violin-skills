@@ -14,6 +14,17 @@ export const NOTE_NAMES_FLAT = [
 
 export const A4_MIDI = 69;
 export const DEFAULT_A4 = 440;
+/** Range accepted for the A4 calibration: baroque pitch up to the highest modern orchestras. */
+export const A4_MIN = 415;
+export const A4_MAX = 466;
+
+/** Normalises an A4 calibration to a whole number of Hz within [A4_MIN, A4_MAX]. */
+export function clampA4(hz: number): number {
+  if (!Number.isFinite(hz)) {
+    return DEFAULT_A4;
+  }
+  return Math.min(A4_MAX, Math.max(A4_MIN, Math.round(hz)));
+}
 
 /** Violin open strings, low to high: G3, D4, A4, E5. */
 export const OPEN_STRINGS = [

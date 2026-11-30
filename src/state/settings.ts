@@ -3,8 +3,10 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { DEFAULT_VOLUMES, setSourceVolume, type AudioSource } from '@/audio/engine';
+import { clampA4 } from '@/music/notes';
 
-export const A4_PRESETS = [415, 432, 440, 442, 443, 444] as const;
+/** Quick picks for the A4 calibration; any whole Hz in range can be dialled in. */
+export const A4_PRESETS = [415, 432, 440, 441, 442, 443, 444] as const;
 
 export type TuningMode = 'equal' | 'just';
 
@@ -29,7 +31,7 @@ export const useSettings = create<SettingsState>()(
       a4: 440,
       volumes: { ...DEFAULT_VOLUMES },
       tuningMode: 'equal' as TuningMode,
-      setA4: (a4) => set({ a4 }),
+      setA4: (a4) => set({ a4: clampA4(a4) }),
       setVolume: (source, volume) => {
         set({ volumes: { ...get().volumes, [source]: volume } });
         setSourceVolume(source, volume);

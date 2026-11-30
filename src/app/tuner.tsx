@@ -5,6 +5,7 @@ import { useCallback } from 'react';
 import { InteractionManager, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { A4Picker } from '@/components/a4-picker';
 import { ChipRow } from '@/components/chip-row';
 import { ScreenHeader } from '@/components/screen-header';
 import { centsColor, IN_TUNE_CENTS, TunerGauge } from '@/components/tuner-gauge';
@@ -63,6 +64,7 @@ export default function TunerScreen() {
         />
 
         <View style={styles.modeRow}>
+          <A4Picker />
           <ChipRow options={MODE_OPTIONS} selected={tuningMode} onSelect={setTuningMode} />
           {tuningMode === 'just' && !dronePlaying && (
             <ThemedText type="small" themeColor="textSecondary">

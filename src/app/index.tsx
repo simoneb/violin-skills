@@ -4,7 +4,7 @@ import { useCallback, useState } from 'react';
 import { InteractionManager, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { ChipRow } from '@/components/chip-row';
+import { A4Picker } from '@/components/a4-picker';
 import { PressableScale } from '@/components/pressable-scale';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -12,9 +12,6 @@ import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { currentStreak, intonationTrend, troubleNotes, usageByTool, type Tool } from '@/db';
 import { useTheme } from '@/hooks/use-theme';
 import { midiToNoteName } from '@/music/notes';
-import { A4_PRESETS, useSettings } from '@/state/settings';
-
-const A4_OPTIONS = A4_PRESETS.map((hz) => ({ value: hz, label: `${hz}` }));
 
 const TOOL_LABELS: Record<Tool, string> = {
   drone: 'Drone',
@@ -34,7 +31,6 @@ function formatMinutes(ms: number): string {
 
 export default function HomeScreen() {
   const theme = useTheme();
-  const { a4, setA4 } = useSettings();
 
   const [streak, setStreak] = useState(0);
   const [weekUsage, setWeekUsage] = useState<Partial<Record<Tool, number>>>({});
@@ -163,7 +159,7 @@ export default function HomeScreen() {
             <ThemedText type="smallBold" themeColor="textSecondary">
               REFERENCE PITCH (A4)
             </ThemedText>
-            <ChipRow options={A4_OPTIONS} selected={a4} onSelect={setA4} />
+            <A4Picker showPresets />
             <ThemedText type="small" themeColor="textSecondary">
               Used by the drone, tuner, scales and intonation trainer.
             </ThemedText>

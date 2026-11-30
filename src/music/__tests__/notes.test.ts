@@ -1,5 +1,9 @@
 import {
+  A4_MAX,
+  A4_MIN,
   centsBetween,
+  clampA4,
+  DEFAULT_A4,
   frequencyToMidi,
   frequencyToNote,
   midiToFrequency,
@@ -93,5 +97,27 @@ describe('note naming', () => {
     expect(midiToLabel(61, true)).toBe('D♭4');
     expect(midiToOctave(59)).toBe(3);
     expect(midiToNoteName(59)).toBe('B');
+  });
+});
+
+describe('clampA4', () => {
+  it('keeps any whole frequency inside the range, 441 included', () => {
+    expect(clampA4(441)).toBe(441);
+    expect(clampA4(A4_MIN)).toBe(A4_MIN);
+    expect(clampA4(A4_MAX)).toBe(A4_MAX);
+  });
+
+  it('rounds to whole Hz', () => {
+    expect(clampA4(441.4)).toBe(441);
+    expect(clampA4(441.6)).toBe(442);
+  });
+
+  it('clamps out-of-range values', () => {
+    expect(clampA4(A4_MIN - 1)).toBe(A4_MIN);
+    expect(clampA4(A4_MAX + 1)).toBe(A4_MAX);
+  });
+
+  it('falls back to the default for non-numbers', () => {
+    expect(clampA4(Number.NaN)).toBe(DEFAULT_A4);
   });
 });
